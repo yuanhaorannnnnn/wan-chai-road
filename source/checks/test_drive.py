@@ -2,12 +2,13 @@
 from pathlib import Path
 from dataclasses import replace
 from functools import partial
-import sys,json
+import json
 import math
-from roadworld.components import component_config
+import os, shutil, tempfile
 from roadworld.engines import open_dynamics
 from roadworld.runtime import Session
-from wan_chai_r5 import ROOT,sha
+from roadworld.scene import file_sha256 as sha
+
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -40,13 +41,23 @@ def observe(probe, engines, configured):
         session.close()
 
 def inspect():
-    cfg=ROOT/'drive-components.json'
-    config=component_config(cfg)
-    reference=open_dynamics(ROOT/'world')
-    current=open_dynamics(ROOT/'world',components=config)
-    matched=open_dynamics(ROOT/'world',components={'simulator':{'provider':'roadworld.physx_adapter:PhysXSimulator','options':{'compound':False}}})
+    ROOT = Path(os.environ["WAN_CHAI_DATA"])
+    current=open_dynamics(ROOT/'world')
     provider=current.status['physics']['provider']
-    assert provider=='wan_chai_r5:MountedScene'
+    assert provider=='physx' and current.status['physics']['static_contacts']
+    # Use an isolated road-only manifest for the negative controls.
+    with tempfile.TemporaryDirectory() as scratch:
+        base=Path(scratch)
+        doc=read(ROOT/'world/manifest.json')
+        doc['schema_version']=1
+        static=doc['contact'].pop('static')
+        for k in ('shell','boxes'):
+            del doc['derived_sha256'][static[k]]
+        for name in doc['derived_sha256']:
+            shutil.copyfile(ROOT/'world'/name,base/name)
+        (base/'manifest.json').write_text(json.dumps(doc))
+        reference=open_dynamics(base)
+        matched=open_dynamics(base,components={'simulator':{'provider':'roadworld.physx_adapter:PhysXSimulator','options':{'compound':False}}})
     start={}
     for scene in ('solo','straight'):
         sim=Session(current,scene,sensors=False)
@@ -61,7 +72,7 @@ def inspect():
             else:raise AssertionError('unexpected movable object')
             start[scene]=dict(moving_actors=n,fixtures=len(sim.physics.static),elapsed_ms=sim.elapsed_ms)
         finally:sim.close()
-    data=read(ROOT/'roadside/probes.json')
+    data=read(ROOT/'world/static/probes.json')
     assert data['district']==sha(ROOT/'world/district.json')
     assert sorted(p['aim'] for p in data['tests'])==sorted(p['id'] for p in read(ROOT/'vehicle-fixtures.json'))
     pairs=[]
@@ -72,9 +83,9 @@ def inspect():
         assert same['kind']is None and base['kind']is None, (probe['aim'],same,base)
         pairs.append(dict(aim=probe['aim'],mounted=hit,road_only=base,matched_without_geometry=same))
         assert hit['body']==probe['aim'] and hit['impulse_Ns']>0 and base['body']is None,pairs[-1]
-    return dict(provider=provider,config=sha(cfg),component=sha(ROOT/'wan_chai_r5.py'),
+    return dict(provider=provider,manifest=sha(ROOT/'world/manifest.json'),
         step_ms=10,controller_ms=50,profile="single_box",unmounted_profile="Roadworld stock",
-        starts=start,probe_set=sha(ROOT/'roadside/probes.json'),mounted_vs_stock=pairs,
+        starts=start,probe_set=sha(ROOT/'world/static/probes.json'),mounted_vs_stock=pairs,
         test="11 targeted Session replays with and without R5 assets. Static returns are contact.fixture_id, never mobile scenario actors. Stock control may use a different ego collider. A second control holds the single box profile fixed and omits the static extension. Rendering disabled.")
 if __name__=='__main__':
     print(json.dumps(inspect(),indent=2,ensure_ascii=False))

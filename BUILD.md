@@ -6,7 +6,7 @@ The build does not need an earlier scene, exported world, reference image or lig
 
 Tested on Linux x86-64 with an RTX 4090, OptiX, Blender 4.3.0 as a Python module and Bubblewrap. Use a writable local disk with 25 GiB free and a machine with ample RAM. The scripts use GNU utilities. Install Bash, Git, Bubblewrap, the NVIDIA driver, DejaVu, Liberation including Narrow, Noto CJK including Black and Arphic UKai. Check font filenames against `source/hk5/signs.py` and `ground.py`. The fonts are read locally. Changes in font versions, numerical libraries, GPU kernels and drivers can affect generated geometry or pixel values.
 
-The build expects an installed [Roadworld checkout](https://github.com/yuanhaorannnnnn/road-world-model/tree/7d3680bd0f2691d8c3a9a103c9b934845d6942bb) at `HK_MAIN`. The build already depends on that exact Git commit for the Roadworld Python package. It reads the shared city tools and the base Hong Kong plan from the same local Git object. The platform working tree stays untouched. A shallow checkout must contain the pinned commit before starting offline.
+The build expects an installed [Roadworld checkout](https://github.com/yuanhaorannnnnn/road-world-model/tree/9d997cd8e4ddb2cbf8e1687014442796790720f9) at `HK_MAIN`. Use the linked revision on `feat/static-contact-assets` for both loading and rebuilding the district. It reads the shared city tools and the base Hong Kong plan from the same local Git object. The platform working tree stays untouched. A shallow checkout must contain the pinned commit before starting offline.
 
 ### Ownership of the scene compiler
 
@@ -51,8 +51,23 @@ The destination must be new and outside this checkout. Run the entry point once.
 1. Regenerate the city props in an empty Blender scene. Decode the aerial tiles, infer the street alignment and build the intermediate survey, support, placement and camera tables. The `hk-pilot` directory is generated inside the run. The 528 calibrated poses are recomputed without replaying an old video.
 2. Generate 397 model assets, including all levels of detail. Bake sky and indirect light at 192 samples. Transfer light into the runtime representation while retaining modelling attributes.
 3. Derive sensor geometry and refine the stationary vehicle samples. Independently render 16 Cycles plates for the embedded Roadworld camera gallery. The six selected images use frames 1, 2, 3, 6, 10 and 14 of the same 4K morning shoot at up to 224 samples, seed 329, AgX, exposure 0.744. There is no post-render retouching.
-4. Bind the verified inputs. Build the collision extension, check support and replay controls. Build the two Blender timelines, inspect poses, pack the images and apply the final preview settings. The second timeline opens on a 240-frame preview at 24 fps. Persistent Data is disabled on both scenes.
+4. Bind the verified inputs. Build the static collision assets, check support and replay controls. Build the two Blender timelines, inspect poses, pack the images and apply the final preview settings. The second timeline opens on a 240-frame preview at 24 fps. Persistent Data is disabled on both scenes.
 5. Read the two independent outputs under `result/Visual` and `result/Roadworld`. See `Roadworld/README.md` for operating the platform. The Blender file contains no simulator or startup script.
+
+## Check an existing dataset independently
+
+Only the platform is required to drive. For the optional regression tests below use this source checkout, the unpacked dataset and an installed v2 platform. These scripts are test clients. Keep them outside the dataset.
+
+```bash
+export PYTHONPATH="$HK_MAIN"
+export ROADWORLD_PHYSX_LIB="$HK_MAIN/.deps/roadworld-physx-build/libroadworld_physx.so"
+export WAN_CHAI_DATA=/absolute/path/to/Roadworld/D
+for check in test_drive replay observe; do
+  "$HK_MAIN/.deps/adapters-env/bin/python" -B "source/checks/$check.py"
+done
+```
+
+The native contact pairs exercise Session. The separate low-level replay toggles the taxi for a physics-only control. Triangle probes are offline LiDAR checks. For live camera and scanner readback use the API check below.
 
 ## Compare after the build
 

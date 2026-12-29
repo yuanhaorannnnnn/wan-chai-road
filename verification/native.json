@@ -1,0 +1,177 @@
+{
+  "platform": "9d997cd8e4ddb2cbf8e1687014442796790720f9",
+  "manifest": "0067bfe8cf9ab0a93940b46539c6b68ad7db357b739ea7dc538465fedd205de0",
+  "provider": "physx",
+  "profile": "single_box",
+  "starts": {
+    "solo": {
+      "moving_actors": 0,
+      "fixtures": 365,
+      "elapsed_ms": 900
+    },
+    "straight": {
+      "moving_actors": 1,
+      "fixtures": 365,
+      "elapsed_ms": 900
+    }
+  },
+  "probes": [
+    {
+      "aim": "occupation/box-truck-00.glb",
+      "hit": "occupation/box-truck-00.glb",
+      "control": null
+    },
+    {
+      "aim": "occupation/box-truck-01.glb",
+      "hit": "occupation/box-truck-01.glb",
+      "control": null
+    },
+    {
+      "aim": "occupation/van-02.glb",
+      "hit": "occupation/van-02.glb",
+      "control": null
+    },
+    {
+      "aim": "occupation/van-03.glb",
+      "hit": "occupation/van-03.glb",
+      "control": null
+    },
+    {
+      "aim": "occupation/van-04.glb",
+      "hit": "occupation/van-04.glb",
+      "control": null
+    },
+    {
+      "aim": "occupation/scooter-05.glb",
+      "hit": "occupation/scooter-05.glb",
+      "control": null
+    },
+    {
+      "aim": "occupation/scooter-06.glb",
+      "hit": "occupation/scooter-06.glb",
+      "control": null
+    },
+    {
+      "aim": "occupation/scooter-07.glb",
+      "hit": "occupation/scooter-07.glb",
+      "control": null
+    },
+    {
+      "aim": "occupation/scooter-08.glb",
+      "hit": "occupation/scooter-08.glb",
+      "control": null
+    },
+    {
+      "aim": "occupation/scooter-09.glb",
+      "hit": "occupation/scooter-09.glb",
+      "control": null
+    },
+    {
+      "aim": "occupation/scooter-10.glb",
+      "hit": "occupation/scooter-10.glb",
+      "control": null
+    }
+  ],
+  "advances": 7,
+  "driver_image": [
+    1280,
+    720
+  ],
+  "camera": true,
+  "lidar": true,
+  "observations": [
+    {
+      "camera": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.0,
+        "sample_end_s": 0.02,
+        "delivery_time_s": 0.04
+      },
+      "lidar": null
+    },
+    {
+      "camera": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.1,
+        "sample_end_s": 0.12,
+        "delivery_time_s": 0.14
+      },
+      "lidar": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.0,
+        "sample_end_s": 0.1,
+        "delivery_time_s": 0.13
+      }
+    },
+    {
+      "camera": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.2,
+        "sample_end_s": 0.22,
+        "delivery_time_s": 0.24
+      },
+      "lidar": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.1,
+        "sample_end_s": 0.2,
+        "delivery_time_s": 0.23
+      }
+    },
+    {
+      "camera": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.3,
+        "sample_end_s": 0.32,
+        "delivery_time_s": 0.34
+      },
+      "lidar": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.2,
+        "sample_end_s": 0.3,
+        "delivery_time_s": 0.33
+      }
+    },
+    {
+      "camera": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.4,
+        "sample_end_s": 0.42,
+        "delivery_time_s": 0.44
+      },
+      "lidar": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.3,
+        "sample_end_s": 0.4,
+        "delivery_time_s": 0.43
+      }
+    },
+    {
+      "camera": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.5,
+        "sample_end_s": 0.52,
+        "delivery_time_s": 0.54
+      },
+      "lidar": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.4,
+        "sample_end_s": 0.5,
+        "delivery_time_s": 0.53
+      }
+    },
+    {
+      "camera": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.6,
+        "sample_end_s": 0.62,
+        "delivery_time_s": 0.64
+      },
+      "lidar": {
+        "frame_id": "road_world",
+        "sample_start_s": 0.5,
+        "sample_end_s": 0.6,
+        "delivery_time_s": 0.63
+      }
+    }
+  ]
+}

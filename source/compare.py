@@ -60,13 +60,15 @@ def world(a,b):
             if x.colors is None or y.colors is None or x.colors.shape!=y.colors.shape:continue
             diff=np.abs(x.colors.astype('i2')-y.colors.astype('i2'))
             colors.update({i:int(n)for i,n in enumerate(np.bincount(diff.ravel()))if n})
+    def asset(root,path):
+        return root/path if (root/path).exists() else root/path.replace('roadside/', 'world/static/')
     hashes={}
     for path in ['world/contact_mesh.npz','world/coverage.npz','world/visible_surface.npz',
                  'world/calibration.json','roadside/fixtures.json','roadside/pursuit.npz',
                  'roadside/shell.npz','vehicle-fixtures.json']:
-        hashes[path]=sha(a/path)==sha(b/path)
+        hashes[path]=sha(asset(a,path))==sha(asset(b,path))
     for folder in (a,b):
-        assert sha(folder/'world/district.json')==load(folder/'roadside/index.json')['district']
+        assert sha(folder/'world/district.json')==load(asset(folder,'roadside/index.json'))['district']
     poses=[load(p/'drive.json')['poses']for p in (a,b)]
     assert len(poses[0])==len(poses[1])==528
     matches=sum(all(x[k]==y[k]for k in ('K','world_from_camera','frame','seconds','signal_states'))for x,y in zip(*poses))

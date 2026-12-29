@@ -1,4 +1,16 @@
-# R5 · Reconstruction check
+# R5.1 · Data-only district
+
+[Native readback](native.json) records the platform revision, manifest digest and timing of the live camera and scanner. The data-only package was assembled from the verified public R5 archive. All 466 retained files other than the manifest, README, verification report and checksum list matched R5 byte for byte, including all 397 GLBs. Static assets moved under the world directory. The original collision inventory describes the R5 layout. Its historical `../bodies.json` refers to `D/bodies.json`.
+
+The built-in PhysX provider loaded 365 fixed shapes plus the shell. All 11 targeted collisions returned the expected fixture and disappeared in the matched road-only controls. With single-box colliders the solo and straight scenarios exposed zero and one moving actor respectively. Separate low-level replay reached the end of the clear route and hit the taxi in the obstructed case. The triangle probe saw all 11 stationary vehicles. The native API returned a 1280 × 720 driver image and a geometric scan after seven advances. This does not validate wet-road response, measured sensor intensity or autonomous driving performance.
+
+The geometry-only build with the new platform revision reproduced all 397 pre-bake asset digests. We also repackaged the existing R5 inputs in an offline sandbox and checked all 528 poses. The manifest and every data file matched the release candidate. The verification report includes run times and is excluded from this comparison.
+
+Roadworld passed 112 targeted tests. A second dynamics activation with a changed world ID still registered the same fixed objects. A mismatched shell digest was rejected. The old reader rejected the v2 manifest. In the live session the first advance had no scan yet. The next six returned both sensors with independent sampling windows.
+
+See [test commands](../BUILD.md#check-an-existing-dataset-independently). The historical R5 report below covers the original full build and rendering. The visual release is unchanged. No new full render was performed for R5.1.
+
+## R5 · Reconstruction check
 
 The public downloads come from a new offline build. The original review scene was opened for comparison after building. [Per-file and per-image measurements](comparison.json) compare the reference with the published build. [Runtime tests](tests.json) cover the reconstructed district. [Release digests](SHA256SUMS) apply to the three downloadable archives.
 

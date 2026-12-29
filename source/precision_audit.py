@@ -3,7 +3,10 @@ import sys
 import numpy as np
 from time import perf_counter
 from hk5.base import D,OUT,STUDY,write,read,digest
-sys.path.insert(0,str(OUT/'D'))
+import os
+from pathlib import Path
+os.environ['WAN_CHAI_DATA']=str(OUT/'D')
+sys.path.insert(0,str(Path(__file__).with_name('checks')))
 import observe
 
 def validate(equal_origin=False):

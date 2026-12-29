@@ -43,6 +43,7 @@ master)
  ;;
 export)
  step python3 -P /input/source/export.py
+ step python3 -P /input/source/package_dataset.py "$D" /work/result/Roadworld
  ;;
 *) echo "Unknown stage: $1" >&2; exit 2;;
 esac

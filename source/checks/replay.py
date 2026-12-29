@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the Hong Kong R5 Roadworld/PhysX Vehicle2 controls with the full roadside extension.
 A runtime with roadworld and the matching native library is required. No editor or display is needed.
-This program reads only the files in this directory and the installed runtime.
+This check runs outside the dataset with the installed platform.
 """
 from pathlib import Path
 import os
@@ -12,7 +12,7 @@ import math
 import argparse
 import numpy as np
 
-HERE=Path(__file__).resolve().parent
+HERE=Path(os.environ["WAN_CHAI_DATA"])
 
 def read(p):
     return json.loads(p.read_bytes())
@@ -23,18 +23,9 @@ def sha(p):
         for q in iter(lambda:stream.read(4<<20),b''):h.update(q)
     return h.hexdigest()
 
-def platform():
-    candidates=([Path(os.environ["HK_MAIN"])]if os.getenv("HK_MAIN")else [])+list(HERE.parents)
-    for root in candidates:
-        lib=root/'.deps/roadworld-physx-build/libroadworld_physx.so'
-        if lib.is_file() and (root/'roadworld').is_dir():
-            os.environ.setdefault("ROADWORLD_PHYSX_LIB",str(lib))
-            break
-
 def load(blocked,world=None):
-    platform()
     from roadworld.worlds import read_package
-    folder=HERE/'roadside'
+    folder=HERE/'world/static'
     world=world or HERE/'world'
     runtime=read_package(world,None)
     spec=read(folder/'index.json')
@@ -58,7 +49,7 @@ def run(blocked=False,world=None):
     from roadworld.physics import PhysXVehicle,library_path
     from roadworld.scene import RoadSurface
     road=RoadSurface(world/'coverage.npz')
-    with np.load(HERE/'roadside/pursuit.npz')as data:
+    with np.load(HERE/'world/static/pursuit.npz')as data:
         axis=data['station'];path=data['xy'];grade=data['grade']
     origin=path[0]
     start_yaw=math.atan2(*(path[10]-origin)[::-1])

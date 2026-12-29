@@ -12,7 +12,8 @@ from roadworld.lidar import VisibleGeometry,LidarActor,LidarConfig,LidarRenderer
 from roadworld.worlds import read_package
 from roadworld.scene import file_sha256
 
-ROOT=Path(__file__).resolve().parent
+import os
+ROOT=Path(os.environ["WAN_CHAI_DATA"])
 # Material_kinds indices accepted by Roadworld's vehicle_materials.
 KINDS={"Taxi":0,"Enamel":0,"PVC":0,"Decal":0,"Powder":0,
        "Glaze":1,"Mirror":1,"Reflector":4,"LED":3,"Lit":3,"Lens":3,

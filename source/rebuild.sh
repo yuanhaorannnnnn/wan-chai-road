@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 source_dir=$PWD
 project=$(dirname "$PWD")
 platform="${HK_MAIN:-$HOME/road-world-model}"
-version=7d3680bd0f2691d8c3a9a103c9b934845d6942bb
+version=9d997cd8e4ddb2cbf8e1687014442796790720f9
 out=$(realpath -m "${1:?Use an absolute path to a new directory}")
 [[ "$1" == /* && ! -e "$out" && ! -L "$out" && "$out" != "$project"* ]] || { echo 'Choose a new absolute path outside this project.' >&2; exit 2; }
 test -f "$platform/.deps/roadworld-physx-build/libroadworld_physx.so"

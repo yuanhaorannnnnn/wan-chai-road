@@ -1,4 +1,4 @@
-"""Start the delivered launcher on loopback, advance a new session and read its own camera and scanner."""
+"""Start an installed Roadworld API on loopback, advance a new session and read its own camera and scanner."""
 import hashlib
 from pathlib import Path
 from urllib.request import Request, build_opener, ProxyHandler
@@ -22,13 +22,24 @@ def digest(path):
 def capture(folder):
     with tempfile.TemporaryDirectory()as scratch:
         env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',NUMBA_CACHE_DIR=scratch)
-        env.pop('PYTHONPATH',None)
+        platform=Path(env['HK_MAIN']).resolve()
+        env['PYTHONPATH']=str(platform)
+        env.setdefault('ROADWORLD_PHYSX_LIB',str(platform/'.deps/roadworld-physx-build/libroadworld_physx.so'))
         env.pop('HK_AD_ROOT',None)
-        proc=subprocess.Popen([sys.executable,'-u',str(OUT/'open_world.py'),'--server-only',
-                 '--recordings',str(Path(scratch)/'recordings')],env=env,cwd=scratch,
-                 stdout=subprocess.PIPE,text=True,start_new_session=True)
+        proc=subprocess.Popen([env.get('GP',str(platform/'.deps/adapters-env/bin/python')),
+                 '-u','-m','roadworld.api','--port','0','--host','127.0.0.1',
+                 '--worlds-dir',str(D.parent),'--recordings-dir',str(Path(scratch)/'recordings')],
+                 env=env,cwd=platform,stderr=subprocess.PIPE,text=True,start_new_session=True)
         try:
-            url=next(x.strip() for x in proc.stdout if x.startswith('http://127.0.0.1:') and 'district.html?' in x)
+            for line in proc.stderr:
+                if 'Serving roadworld at ' in line:
+                    url=line.strip().split()[-1]
+                    break
+                print(line,end='',file=sys.stderr)
+            else:
+                raise RuntimeError('Roadworld failed to start')
+            import threading
+            threading.Thread(target=lambda: sys.stderr.writelines(proc.stderr),daemon=True).start()
             bits=urlsplit(url)
             assert bits.hostname=='127.0.0.1'
             base='http://127.0.0.1:'+str(bits.port)+'/api/'
@@ -47,7 +58,7 @@ def capture(folder):
                     raise
             status=request('status')
             print('physics',status['physics'],'ready',status['ready'],flush=True)
-            assert status['ready'] and status['physics']['provider']=='wan_chai_r5:MountedScene',status.get('error')
+            assert status['ready'] and status['physics']['provider']=='physx' and status['physics']['static_contacts'],status.get('error')
             init=request('sessions',dict(scenario='solo',view='cockpit',synchronous_mode=True))
             mine='sessions/'+init['session_id']
             try:
@@ -67,7 +78,7 @@ def capture(folder):
                 with Image.open(BytesIO(jpeg))as im:
                     size=list(im.size);im.verify()
                 output=dict(provider=status['physics']['provider'],api='Roadworld Session',world=read(D/'manifest.json')['id'],
-                    manifest=digest(D/'manifest.json'),launcher=digest(OUT/'open_world.py'),component=digest(OUT/'D/wan_chai_r5.py'),
+                    manifest=digest(D/'manifest.json'),
                     synchronous=True,advances=len(records),observations=records,live_photo_sha256=digest(photo),
                     view='cockpit',photo_size=size,read_camera=True,read_lidar=True,
                     renderer=status['camera'],sensor=status['lidar'],physics=status['physics'],event_types=[item['type']for item in after.get('events',[])])

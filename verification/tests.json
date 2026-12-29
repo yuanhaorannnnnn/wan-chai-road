@@ -1,0 +1,579 @@
+{
+  "calibration_checks": {
+    "blender": "4.3.0",
+    "objects": 401,
+    "meshes": 365,
+    "materials": 332,
+    "images": 285,
+    "unpacked": 0,
+    "triangles_distinct": 12046582,
+    "triangles_instanced": 14856568,
+    "bounds_m": [
+      [
+        621.265625,
+        -704.0,
+        -32.0
+      ],
+      [
+        1231.323486328125,
+        -288.0,
+        138.67803955078125
+      ]
+    ],
+    "movie": {
+      "timeline": "02  灣仔道  ·  晨市",
+      "count": 780,
+      "max_position_mm": 0.06156985237791558,
+      "max_focus_mm": 0.000948641190490207,
+      "max_projection_error_px_at_4k": 0.028571941508458862,
+      "all_states_checked": true,
+      "fps": 24
+    },
+    "camera_frames": 587,
+    "markers": 60,
+    "max_error_px_at_2560": 0.07846297762842533,
+    "per_frame_vehicle_and_phase": true
+  },
+  "physical": {
+    "world": {
+      "schema": "roadworld.district-verification.v1",
+      "world": "hk-wan-chai-282-r5",
+      "version": "28d2a295052f848498729320b417e07bd85c6f08d1b938aa80bf2d673b90e12a",
+      "inventory": {
+        "bytes": 943660126,
+        "files": 448,
+        "glb": 397,
+        "triangles_all_levels": 12902542,
+        "tracks": 4
+      },
+      "bindings": {
+        "calibration.json": "5d9aea92c33fc0fa3594da906a8d612f44831bbf7c5b8be9993fecfb2a7ec926",
+        "contact_mesh.npz": "9e8b68c4e0e7f798a0890df61627da9d35e90dc8b47ef6bb15b50c0a8d05592a",
+        "coverage.npz": "c2311b83ea70d1235ed5cf9065f48c3cf4370051d45d19d6f86ed3e9048d2e59",
+        "visible_surface.npz": "cc92915ee458ceea3a03c9540189ecbe3099aca5fd129f82699f98c306805f43"
+      },
+      "verified": true
+    },
+    "checks": {
+      "mounted": {
+        "provider": "wan_chai_r5:MountedScene",
+        "config": "f289d57c5dba5137417dd6e00f63b6a7abd31ee4a7c650b49eb249ee3b87f7e0",
+        "component": "313a843237b47e6cb3e95eb1c999f9f72d391e818497f8a5b9de296f8944f4f0",
+        "step_ms": 10,
+        "controller_ms": 50,
+        "profile": "single_box",
+        "unmounted_profile": "Roadworld stock",
+        "starts": {
+          "solo": {
+            "moving_actors": 0,
+            "fixtures": 365,
+            "elapsed_ms": 900
+          },
+          "straight": {
+            "moving_actors": 1,
+            "fixtures": 365,
+            "elapsed_ms": 900
+          }
+        },
+        "probe_set": "56cc362dd0daa082fb0e07475bca2148fe1de3cfd79ea60fd072cf0f3c055156",
+        "mounted_vs_stock": [
+          {
+            "aim": "occupation/box-truck-00.glb",
+            "mounted": {
+              "body": "occupation/box-truck-00.glb",
+              "kind": "box-truck",
+              "impulse_Ns": 2077.3072579161053,
+              "t_s": 1.22,
+              "ego_m": [
+                829.078125,
+                -520.200439453125,
+                6.436282157897949
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                827.2354736328125,
+                -516.1219482421875,
+                6.528736591339111
+              ],
+              "t_s": 2.8000000000000003
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                827.2354736328125,
+                -516.1219482421875,
+                6.528736591339111
+              ],
+              "t_s": 2.8000000000000003
+            }
+          },
+          {
+            "aim": "occupation/box-truck-01.glb",
+            "mounted": {
+              "body": "occupation/box-truck-01.glb",
+              "kind": "box-truck",
+              "impulse_Ns": 2611.7069184522757,
+              "t_s": 1.2,
+              "ego_m": [
+                967.046875,
+                -462.3043212890625,
+                9.707898139953613
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                967.0805053710938,
+                -466.9372863769531,
+                9.794618606567383
+              ],
+              "t_s": 2.85
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                967.0805053710938,
+                -466.9372863769531,
+                9.794618606567383
+              ],
+              "t_s": 2.85
+            }
+          },
+          {
+            "aim": "occupation/van-02.glb",
+            "mounted": {
+              "body": "occupation/van-02.glb",
+              "kind": "van",
+              "impulse_Ns": 1290.922344723219,
+              "t_s": 1.36,
+              "ego_m": [
+                881.7986450195312,
+                -486.80816650390625,
+                9.287664413452148
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                884.4974365234375,
+                -490.0524597167969,
+                9.391045570373535
+              ],
+              "t_s": 2.8000000000000003
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                884.4974365234375,
+                -490.0524597167969,
+                9.391045570373535
+              ],
+              "t_s": 2.8000000000000003
+            }
+          },
+          {
+            "aim": "occupation/van-03.glb",
+            "mounted": {
+              "body": "occupation/van-03.glb",
+              "kind": "van",
+              "impulse_Ns": 1689.24416339128,
+              "t_s": 1.35,
+              "ego_m": [
+                994.123779296875,
+                -458.4626159667969,
+                9.491716384887695
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                993.1639404296875,
+                -454.3037109375,
+                9.575485229492188
+              ],
+              "t_s": 2.85
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                993.1639404296875,
+                -454.3037109375,
+                9.575485229492188
+              ],
+              "t_s": 2.85
+            }
+          },
+          {
+            "aim": "occupation/van-04.glb",
+            "mounted": {
+              "body": "occupation/van-04.glb",
+              "kind": "van",
+              "impulse_Ns": 167.81882453640497,
+              "t_s": 1.28,
+              "ego_m": [
+                1030.763916015625,
+                -450.4222106933594,
+                8.406173706054688
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                1031.9146728515625,
+                -454.71429443359375,
+                8.497225761413574
+              ],
+              "t_s": 2.85
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                1031.9146728515625,
+                -454.71429443359375,
+                8.497225761413574
+              ],
+              "t_s": 2.85
+            }
+          },
+          {
+            "aim": "occupation/scooter-05.glb",
+            "mounted": {
+              "body": "occupation/scooter-05.glb",
+              "kind": "scooter",
+              "impulse_Ns": 2822.2116150392717,
+              "t_s": 1.57,
+              "ego_m": [
+                805.9024047851562,
+                -532.6692504882812,
+                5.923578262329102
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                807.5563354492188,
+                -536.119384765625,
+                6.016573905944824
+              ],
+              "t_s": 2.85
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                807.5563354492188,
+                -536.119384765625,
+                6.016573905944824
+              ],
+              "t_s": 2.85
+            }
+          },
+          {
+            "aim": "occupation/scooter-06.glb",
+            "mounted": {
+              "body": "occupation/scooter-06.glb",
+              "kind": "scooter",
+              "impulse_Ns": 2592.523729321391,
+              "t_s": 1.54,
+              "ego_m": [
+                808.0514526367188,
+                -531.5841064453125,
+                5.889504432678223
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                809.6807861328125,
+                -535.0650024414062,
+                5.9803385734558105
+              ],
+              "t_s": 2.8000000000000003
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                809.6807861328125,
+                -535.0650024414062,
+                5.9803385734558105
+              ],
+              "t_s": 2.8000000000000003
+            }
+          },
+          {
+            "aim": "occupation/scooter-07.glb",
+            "mounted": {
+              "body": "occupation/scooter-07.glb",
+              "kind": "scooter",
+              "impulse_Ns": 2848.2750936784114,
+              "t_s": 1.59,
+              "ego_m": [
+                942.84423828125,
+                -463.33489990234375,
+                10.033491134643555
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                942.8812866210938,
+                -467.1036376953125,
+                10.125173568725586
+              ],
+              "t_s": 2.85
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                942.8812866210938,
+                -467.1036376953125,
+                10.125173568725586
+              ],
+              "t_s": 2.85
+            }
+          },
+          {
+            "aim": "occupation/scooter-08.glb",
+            "mounted": {
+              "body": "occupation/scooter-08.glb",
+              "kind": "scooter",
+              "impulse_Ns": 2667.786143884817,
+              "t_s": 1.55,
+              "ego_m": [
+                945.301513671875,
+                -463.22613525390625,
+                10.026427268981934
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                945.3109130859375,
+                -467.0411376953125,
+                10.119340896606445
+              ],
+              "t_s": 2.8000000000000003
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                945.3109130859375,
+                -467.0411376953125,
+                10.119340896606445
+              ],
+              "t_s": 2.8000000000000003
+            }
+          },
+          {
+            "aim": "occupation/scooter-09.glb",
+            "mounted": {
+              "body": "occupation/scooter-09.glb",
+              "kind": "scooter",
+              "impulse_Ns": 4499.824596264564,
+              "t_s": 1.55,
+              "ego_m": [
+                1031.9498291015625,
+                -448.1263122558594,
+                8.494359970092773
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                1030.8026123046875,
+                -444.3660888671875,
+                8.577252388000488
+              ],
+              "t_s": 2.85
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                1030.8026123046875,
+                -444.3660888671875,
+                8.577252388000488
+              ],
+              "t_s": 2.85
+            }
+          },
+          {
+            "aim": "occupation/scooter-10.glb",
+            "mounted": {
+              "body": "occupation/scooter-10.glb",
+              "kind": "scooter",
+              "impulse_Ns": 2714.8205594711394,
+              "t_s": 1.55,
+              "ego_m": [
+                1034.39892578125,
+                -447.4076843261719,
+                8.518125534057617
+              ]
+            },
+            "road_only": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                1033.310302734375,
+                -443.7734069824219,
+                8.607054710388184
+              ],
+              "t_s": 2.8000000000000003
+            },
+            "matched_without_geometry": {
+              "body": null,
+              "kind": null,
+              "ego_m": [
+                1033.310302734375,
+                -443.7734069824219,
+                8.607054710388184
+              ],
+              "t_s": 2.8000000000000003
+            }
+          }
+        ],
+        "test": "11 targeted Session replays with and without R5 assets. Static returns are contact.fixture_id, never mobile scenario actors. Stock control may use a different ego collider. A second control holds the single box profile fixed and omits the static extension. Rendering disabled."
+      },
+      "clear_and_obstructed": [
+        {
+          "run": "clear",
+          "ok": true,
+          "frames": 3729,
+          "step_s": 0.01,
+          "seconds": 37.29,
+          "last_s_m": 292.500000000004,
+          "min_settled_contacts": 4,
+          "first_body": null,
+          "impulse_magnitude_Ns": 0.0,
+          "spawn_m": [
+            789.1140316107202,
+            -538.4965708099529,
+            5.810067318014926
+          ],
+          "yaw_rad": 0.41162937298083935,
+          "active_shapes": 365,
+          "triangles": 1708951,
+          "adapter_sha256": "59205a185a0597a0ee2c4b8b2baebe7ebd33aaa8b05fd739fbf5973ea71cebe8",
+          "world_sha256": "a9142e90151e730fddb3226e4c864b8602b26ce4084cee0c88a47c1ec6e3c9d8"
+        },
+        {
+          "run": "obstructed",
+          "ok": true,
+          "frames": 1714,
+          "step_s": 0.01,
+          "seconds": 17.14,
+          "last_s_m": 136.90000000000177,
+          "min_settled_contacts": 4,
+          "first_body": "taxi",
+          "impulse_magnitude_Ns": 9336.391712075001,
+          "spawn_m": [
+            789.1140316107202,
+            -538.4965708099529,
+            5.810067318014926
+          ],
+          "yaw_rad": 0.41162937298083935,
+          "active_shapes": 366,
+          "triangles": 1708951,
+          "adapter_sha256": "59205a185a0597a0ee2c4b8b2baebe7ebd33aaa8b05fd739fbf5973ea71cebe8",
+          "world_sha256": "a9142e90151e730fddb3226e4c864b8602b26ce4084cee0c88a47c1ec6e3c9d8"
+        }
+      ],
+      "lidar": {
+        "world": "a9142e90151e730fddb3226e4c864b8602b26ce4084cee0c88a47c1ec6e3c9d8",
+        "background_count": 4069089,
+        "removed_discs": 534684,
+        "triangle_counts": {
+          "occupation/box-truck-00.glb": 41390,
+          "occupation/box-truck-01.glb": 41390,
+          "occupation/van-02.glb": 40246,
+          "occupation/van-03.glb": 40186,
+          "occupation/van-04.glb": 40418,
+          "occupation/scooter-05.glb": 25069,
+          "occupation/scooter-06.glb": 24789,
+          "occupation/scooter-07.glb": 25027,
+          "occupation/scooter-08.glb": 25022,
+          "occupation/scooter-09.glb": 24754,
+          "occupation/scooter-10.glb": 25021
+        },
+        "actors": 11,
+        "note": "Fixed 11-actor mesh query. Transparent Glass and Glazing skipped. Other static surfaces remain discs. The optional red taxi is absent.",
+        "open_s": 1.7146967049920931,
+        "sampled_hits": {
+          "occupation/box-truck-00.glb": 1415,
+          "occupation/box-truck-01.glb": 441,
+          "occupation/van-02.glb": 703,
+          "occupation/van-03.glb": 400,
+          "occupation/van-04.glb": 1053,
+          "occupation/scooter-05.glb": 178,
+          "occupation/scooter-06.glb": 107,
+          "occupation/scooter-07.glb": 35,
+          "occupation/scooter-08.glb": 22,
+          "occupation/scooter-09.glb": 75,
+          "occupation/scooter-10.glb": 38
+        }
+      }
+    },
+    "scope": "Independent build. Simulated contacts and geometry only. No field calibration."
+  },
+  "tire_checks": {
+    "draft": false,
+    "world_sha256": "a9142e90151e730fddb3226e4c864b8602b26ce4084cee0c88a47c1ec6e3c9d8",
+    "n_s": 5621,
+    "tires": 36,
+    "route_min_m": 0.5037143617309576,
+    "other_min_m": 0.20644977673712517,
+    "contact_abs_max_mm": 0.5481863627210259,
+    "visual_abs_max_mm": 3.2418012619018777
+  },
+  "visibility_samples": 593,
+  "drive_samples": 528,
+  "session": {
+    "world": "hk-wan-chai-282-r5",
+    "manifest": "28d2a295052f848498729320b417e07bd85c6f08d1b938aa80bf2d673b90e12a",
+    "provider": "wan_chai_r5:MountedScene",
+    "advances": 7,
+    "synchronous": true,
+    "photo_size": [
+      1280,
+      720
+    ],
+    "live_photo_sha256": "7c844afd17d53a0c2ffaf0537f198aac428f830d0b0823f5534dc2f35577e07b",
+    "read_camera": true,
+    "read_lidar": true
+  },
+  "clocks": {
+    "camera": {
+      "sequence": 7,
+      "sample_start_s": 0.6,
+      "sample_end_s": 0.62,
+      "delivery_time_s": 0.64
+    },
+    "lidar": {
+      "sequence": 6,
+      "sample_start_s": 0.5,
+      "sample_end_s": 0.6,
+      "delivery_time_s": 0.63
+    }
+  },
+  "intensity_model": "unavailable"
+}

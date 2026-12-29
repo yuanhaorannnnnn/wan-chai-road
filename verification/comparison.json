@@ -1,0 +1,151 @@
+{
+  "photos": {
+    "01 克街站前.png": {
+      "mean": 0.024013953189300413,
+      "max": 1,
+      "p99": 1.0,
+      "identical": false
+    },
+    "02 新都冰室.png": {
+      "mean": 0.017002555941358025,
+      "max": 1,
+      "p99": 1.0,
+      "identical": false
+    },
+    "03 速递电单车.png": {
+      "mean": 0.02092142489711934,
+      "max": 1,
+      "p99": 1.0,
+      "identical": false
+    },
+    "04 锦华大楼.png": {
+      "mean": 0.021635561342592594,
+      "max": 1,
+      "p99": 1.0,
+      "identical": false
+    },
+    "05 红的士.png": {
+      "mean": 0.014865652327674898,
+      "max": 1,
+      "p99": 1.0,
+      "identical": false
+    },
+    "06 顺景果栏.png": {
+      "mean": 0.01795263470936214,
+      "max": 1,
+      "p99": 1.0,
+      "identical": false
+    }
+  },
+  "roadworld": {
+    "glb": 397,
+    "glb_identical": 378,
+    "authoring_differences": [],
+    "changed_files_color_delta_bins": {
+      "0": 9681264,
+      "1": 24
+    },
+    "exact_inputs": {
+      "world/contact_mesh.npz": true,
+      "world/coverage.npz": true,
+      "world/visible_surface.npz": true,
+      "world/calibration.json": true,
+      "roadside/fixtures.json": true,
+      "roadside/pursuit.npz": true,
+      "roadside/shell.npz": true,
+      "vehicle-fixtures.json": true
+    },
+    "matched_drive_poses": 528,
+    "nonidentical_glb_changed_bytes": {
+      "Roadworld/D/world/city/expansion/backdrop_13.glb": 1,
+      "Roadworld/D/world/city/expansion/backdrop_10.glb": 1,
+      "Roadworld/D/world/city/expansion/backdrop_6.glb": 1,
+      "Roadworld/D/world/city/expansion/backdrop_5.glb": 1,
+      "Roadworld/D/world/city/expansion/cross.glb": 1,
+      "Roadworld/D/world/city/retail/front_08.glb": 1,
+      "Roadworld/D/world/city/retail/front_36.glb": 1,
+      "Roadworld/D/world/city/retail/front_03.glb": 1,
+      "Roadworld/D/world/city/street/rail_0.glb": 1,
+      "Roadworld/D/world/city/blocks/banquet_23.glb": 1,
+      "Roadworld/D/world/city/blocks/return_28.glb": 1,
+      "Roadworld/D/world/city/blocks/setback_11.glb": 1,
+      "Roadworld/D/world/city/blocks/return_23.glb": 1,
+      "Roadworld/D/world/city/blocks/facade_08.glb": 1,
+      "Roadworld/D/world/city/blocks/facade_02.glb": 1,
+      "Roadworld/D/world/city/road/footway_1_1.glb": 5,
+      "Roadworld/D/world/city/road/lane_0.glb": 1,
+      "Roadworld/D/world/city/road/footway_-1_2.glb": 2,
+      "Roadworld/D/world/city/road/gutters.glb": 1
+    }
+  },
+  "scene": {
+    "actions": {
+      "total": 38,
+      "different": []
+    },
+    "cameras": {
+      "total": 69,
+      "different": []
+    },
+    "deps": {
+      "total": 4,
+      "different": []
+    },
+    "groups": {
+      "total": 0,
+      "different": []
+    },
+    "images": {
+      "total": 285,
+      "different": [
+        "R5 · 灣仔道 · 4K"
+      ]
+    },
+    "lights": {
+      "total": 188,
+      "different": []
+    },
+    "materials": {
+      "total": 332,
+      "different": []
+    },
+    "meshes": {
+      "total": 365,
+      "different": []
+    },
+    "scenes": {
+      "total": 2,
+      "different": []
+    },
+    "transforms": {
+      "total": 668,
+      "different": []
+    },
+    "worlds": {
+      "total": 1,
+      "different": []
+    }
+  },
+  "files": {
+    "release": {
+      "Visual/01 克街站前.png": "11b3bc14d61d11dfbc51d7470d31fcd1837886eaf82ef1502d29ac1157dd02b3",
+      "Visual/02 新都冰室.png": "856a926a5c31b7307a5a15af110ef3d342ee29f9d4dc64625c32a22a46c4ebb5",
+      "Visual/03 速递电单车.png": "38a7f7cf3ca4438b9290b8963f8b52affd3f7e88ce01935be0a44ae2ee815e7a",
+      "Visual/04 锦华大楼.png": "318cb63a4f3d57a0e8ef2853030922c50aa377b5a49368250c086b7d58043c77",
+      "Visual/05 红的士.png": "869b0bcb0bf6c21e7ef8cbbb2c872493f62a9677831afdaa0dafec1b98b37510",
+      "Visual/06 顺景果栏.png": "becc162c09e683ecafa63df242e88e808ccf86f751bcae9620f71db5061d1cd0",
+      "Visual/WanChai.blend": "dfbd1b6db1a3cf8f6931ee4e8747a91a4855afd94725d2c8bf017229508f17d5",
+      "Roadworld/D/world/manifest.json": "30ed0c3d6b96a1265b36e168ffba6ee2a807a50aaeca68ae2e14356906a83fbf"
+    },
+    "rebuild": {
+      "Visual/01 克街站前.png": "4ece4ce68518635e17b1b95c42c7ebadf53cb93058471e7224e463e5e22c9586",
+      "Visual/02 新都冰室.png": "38227925ba212e0a95511706a74845d22779a37f060522bb70dcaa791db18aa4",
+      "Visual/03 速递电单车.png": "5d31ddddbccc9bb204d8ffeca1b39661189bfcfc3fc6a886605989ecdbb9640a",
+      "Visual/04 锦华大楼.png": "851c98db69e6572381db2cf0170224d51364e108565588d231618dddf78ee0a5",
+      "Visual/05 红的士.png": "930cd58698aa510f3ddb7e1c003943e3e0607119f62e3976363851b361642acf",
+      "Visual/06 顺景果栏.png": "1d3c543445641ed0b2de1aae61a06fe608965252f170d423a5a2737dca65cca7",
+      "Visual/WanChai.blend": "562de447f6c52c93b94027f481c82582093c847ed3ba92a6f5ace4cb7598149b",
+      "Roadworld/D/world/manifest.json": "28d2a295052f848498729320b417e07bd85c6f08d1b938aa80bf2d673b90e12a"
+    }
+  }
+}

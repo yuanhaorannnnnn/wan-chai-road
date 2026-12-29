@@ -1,0 +1,10 @@
+/assets/
+/build/
+/Visual/
+/Roadworld/
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.zip
+*.log
+.DS_Store

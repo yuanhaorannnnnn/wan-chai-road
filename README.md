@@ -1,0 +1,51 @@
+# Wan Chai Road · 灣仔道
+
+A code-built, 282-metre street in Hong Kong. Shopfronts, wet patches, market stalls, parked vehicles and traffic lights share the same street geometry with a driveable [Roadworld](https://github.com/yuanhaorannnnnn/road-world-model) district.
+
+![Morning on Wan Chai Road, looking past the bus stop](docs/wan-chai.jpg)
+
+<p align="center">
+  <img width="32%" src="docs/coffeehouse.jpg" alt="Coffee shop sign seen from the pavement">
+  <img width="32%" src="docs/delivery.jpg" alt="Two parked delivery scooters">
+  <img width="32%" src="docs/citrus.jpg" alt="Fruit stall at opening time">
+</p>
+
+## Download R5
+
+| File | Use |
+|---|---|
+| [Visual](https://github.com/yuanhaorannnnnn/wan-chai-road/releases/download/r5/WanChai-Visual.zip) | Editable Blender 4.3 scene and six 3840 × 2160 Cycles images |
+| [Roadworld](https://github.com/yuanhaorannnnnn/wan-chai-road/releases/download/r5/WanChai-Roadworld.zip) | Road mesh, coverage, static collisions, calibrated camera trajectory, LiDAR proxy, launcher and tests |
+| [Build inputs](https://github.com/yuanhaorannnnnn/wan-chai-road/releases/download/r5/WanChai-Inputs.zip) | Two aerial survey tiles, grid index, transit snapshot and texture sources for the [offline build](BUILD.md) |
+| [SHA256SUMS](https://github.com/yuanhaorannnnnn/wan-chai-road/releases/download/r5/SHA256SUMS) | Release checksums |
+
+### Look around in Blender
+
+Open `Visual/WanChai.blend`. All required images are packed. Leave automatic script execution disabled. Use camera view and **F12** for the lighting and materials shown in the stills.
+
+- Scene 01, frames **1, 2, 3, 6, 10, 14** cover the bus stop, café, courier scooter, upper façade, red taxi and fruit stall.
+- Switch between frames **17 and 18** to see what the taxi occludes. Frames **60–587** follow the 528-pose driving line.
+- Scene 02 holds nine camera moves. The first ten seconds are set as the preview range.
+
+### Drive in Roadworld
+
+Extract the Roadworld archive independently. Set `HK_MAIN` to the installed Roadworld checkout. From inside `Roadworld/`, run
+
+```bash
+python3 open_world.py --check
+python3 open_world.py
+```
+
+Use the launcher to include the roadside extension. Loading the world directory alone omits the extra collisions. The package contains its own test commands and verification record. Vehicle dynamics run in Roadworld. The native camera uses a different renderer from the Cycles stills.
+
+### Rebuild and inspect
+
+[Build instructions](BUILD.md) · [Verification](verification/README.md) · [Model generators](source/hk5) · [Runtime extension](source/runtime/D)
+
+The pipeline starts with an empty Blender scene and the source data. It reconstructs the alignment and props, builds the district, bakes lighting, generates sensor surfaces, checks collisions and renders the gallery. The separate comparison step opens the reference outputs only after reconstruction.
+
+### What is real?
+
+The backdrop uses two Hong Kong Planning Department photogrammetry tiles. The lane alignment, street-level architecture, shop names and displays, vehicles, signal timing and morning light are authored or inferred. Station data helps locate the bus stops. The wet appearance does not specify a measured coefficient of friction. The LiDAR surface has no calibrated intensity response. The work supports repeatable synthetic tests, without a claim of ground truth for real-world driving.
+
+Original work © 2026 yuanhaorannnnnn · [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Original data and copies remain the intellectual property of the Hong Kong SAR Government and relevant organisations. Data from the Planning Department and Transport Department via [DATA.GOV.HK](https://data.gov.hk/en/terms-and-conditions). Materials by [Poly Haven](https://polyhaven.com/license). See [credits and third-party terms](NOTICE.md).

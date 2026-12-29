@@ -1,0 +1,17 @@
+{
+  "independent_from_empty_geometry_runs": 2,
+  "identical_prebake_parts": 397,
+  "sorted_mesh_inventory_sha256": "61aaaabe5d5c2b0443fba2f45eb8b01caaf4c80801e2bfd6c66c3c45e1805bc7",
+  "tables": {
+    "service-vehicles.json": true,
+    "vehicle-fixtures.json": true,
+    "sidewalk-objects.json": true,
+    "upper-floors.json": true,
+    "stocked.json": true,
+    "addresses.json": true,
+    "cameras.json": true,
+    "shop-lamps.json": true,
+    "stops.json": true,
+    "lane-response.png": true
+  }
+}

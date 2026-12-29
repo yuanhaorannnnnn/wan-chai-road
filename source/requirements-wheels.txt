@@ -1,0 +1,3 @@
+# Linux x86_64, CPython 3.11. Install into the offline input directory with pip download.
+embreex==2.17.7.post6 --hash=sha256:8b2e6605c8c6b3edb857f65ae7401983a0a606a34ac9af037ff31230fb7450d3
+mapbox-earcut==1.0.3 --hash=sha256:df2382d84d6d168f73479673d297753e37440772f233cc03ebb54d150e37b174

@@ -1,0 +1,126 @@
+{
+  "aerial_grass_rock_diff_1k.jpg": {
+    "sha256": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/aerial_grass_rock"
+  },
+  "aerial_grass_rock_nor_gl_1k.jpg": {
+    "sha256": "1aa3e23bff453f152e089b9f83aa36b4901651e019f7e2ca01d5331a9bbbda78",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/aerial_grass_rock"
+  },
+  "aerial_grass_rock_rough_1k.jpg": {
+    "sha256": "b9f3f76aba74007f708333c0dbe73c52eb83ea0c4187a13e2e994f888a25114a",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/aerial_grass_rock"
+  },
+  "asphalt_02_diff_2k.jpg": {
+    "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/asphalt_02"
+  },
+  "bark_brown_02_diff_1k.jpg": {
+    "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/bark_brown_02"
+  },
+  "bark_brown_02_nor_gl_1k.jpg": {
+    "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/bark_brown_02"
+  },
+  "bark_brown_02_rough_1k.jpg": {
+    "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/bark_brown_02"
+  },
+  "bark_willow_02_diff_2k.jpg": {
+    "sha256": "6bec05b58cad3907ba2704010f2d6878152b679e5f5ab5c6c6ff7d449c373a76",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/bark_willow_02"
+  },
+  "brown_planks_04_diff_1k.jpg": {
+    "sha256": "24f2b4163a90c80fe2a0b124a4d92d0eafe64a68eb5298a9b46161cc5aa64c03",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/brown_planks_04"
+  },
+  "brown_planks_04_nor_gl_1k.jpg": {
+    "sha256": "cfe8b276f0600adfff801a979e9d02597694c31d07f36b3cb743d9c8045157b4",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/brown_planks_04"
+  },
+  "brown_planks_04_rough_1k.jpg": {
+    "sha256": "1f25ff69a7f0542d504faa2860adef41489e811a6402e3d7f60f00b8e0a584e1",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/brown_planks_04"
+  },
+  "clean_asphalt_diff_2k.jpg": {
+    "sha256": "9d58f263b695c268e391aa39ea2f6b30ab9f36d279715cc78593a4d43368039c",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/clean_asphalt"
+  },
+  "clean_asphalt_nor_gl_2k.jpg": {
+    "sha256": "ee6e217a75851a73ab0ce54501e787b63707e0cf8dfd7293989adf7d3e325162",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/clean_asphalt"
+  },
+  "clean_asphalt_rough_2k.jpg": {
+    "sha256": "3b5afbcee7e27fa8908b0e191dd7eda5d4239bbfe68f9ce0b84e4f55f708d2e7",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/clean_asphalt"
+  },
+  "concrete_pavement_diff_1k.jpg": {
+    "sha256": "70d3ff969a7421c7ae057b5d16386d11f5e59c6740db643352e1039413f419c4",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/concrete_pavement"
+  },
+  "dome.jpg": {
+    "sha256": "5675852968df6f2aecc2d2d1121f4caa9def64f4bef320c7b11aa4faf0a2b1a2",
+    "derived": "kloppenheim_03_puresky_1k.hdr, clipped at 25, 1.52x / (1+1.35x), gamma exponent .4545, JPEG quality 94, 4:4:4"
+  },
+  "kloppenheim_03_puresky_1k.hdr": {
+    "sha256": "9806bc452fc8e1564418e7b45b50683732c0b37584423fa026ff0e2edf4eb1ce",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/kloppenheim_03_puresky"
+  },
+  "kloppenheim_03_puresky_4k.hdr": {
+    "sha256": "f906a7334e5d57007fa5516bd141df2ada8fdc3d2ba0c8bdf445d64f1bbb010a",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/kloppenheim_03_puresky"
+  },
+  "oak_veneer_01_diff_2k.jpg": {
+    "sha256": "0718c2e1a209afe6138ccb41d70e1a18cd825d1e73db33ad7cf80806fa9ce5a4",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/oak_veneer_01"
+  },
+  "worn_asphalt_diff_2k.jpg": {
+    "sha256": "8313d3f8d25515d6ef0be59d461cdeb0feb484694eae385711ecf688c0afa4de",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/worn_asphalt"
+  },
+  "worn_plaster_wall_diff_2k.jpg": {
+    "sha256": "1cf28fcd1a0aa5873055fbfaf791e4a1528e03d3eeea8f66af23aba651e71f54",
+    "credit": "Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/worn_plaster_wall"
+  }
+}

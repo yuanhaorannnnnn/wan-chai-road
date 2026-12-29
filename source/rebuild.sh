@@ -14,7 +14,15 @@ test -f "$platform/.deps/roadworld-physx-build/libroadworld_physx.so"
 git -C "$platform" cat-file -e "$version^{commit}"
 (cd "$project" && sha256sum --quiet -c inputs.sha256)
 mkdir "$out"
-git -C "$platform" archive "$version" roadworld | tar -x -C "$out"
+# Extract the shared compiler and runtime from the same immutable platform tree.
+shared=(
+  roadworld
+  examples/cities/hk-island-north.plan.json
+  tools/{generate_city_props,bake_city_asset,build_city_district,verify_district}.py
+  tools/city_compiler/{__init__,geometry,inputs,models,overview,surfaces}.py
+)
+git -C "$platform" archive "$version" "${shared[@]}" | tar -x -C "$out"
+git -C "$out" apply --no-index "$source_dir/wan-chai-assembly.patch"
 run_stage(){
   local stage=$1
   echo "$(date --iso-8601=seconds) starting $stage"

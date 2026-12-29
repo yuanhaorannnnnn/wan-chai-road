@@ -20,3 +20,7 @@ The build used a new workspace, regenerated intermediate geometry, no network an
 The packaged simulator was opened in Roadworld. The driver camera and the geometric LiDAR reported observations from the same session after seven advances. They have separate sampling windows. All 11 targeted vehicle contacts were reproduced. Removing the roadside extension with the ego collider held constant removed those contacts. The clear-road replay reached the end zone. With the taxi in place the first body contact was with the taxi at 17.14 seconds.
 
 These are tests of the model under the specified controls. The 528-pose track is a prescribed camera path. It does not certify an autonomous driving policy, real-world alignment, road friction or sensor intensity. Scene identifiers change when the generated gallery, data credits and related hashes change.
+
+## Shared compiler check after R5
+
+The current source retrieves common compiler tools from the same pinned Roadworld commit as the Python package. The unneeded general GIS reader is excluded. After applying the Hong Kong assembly patch, all 11 shared files used here (including the plan) matched their original R5 bytes. A new isolated geometry build reproduced the [397-mesh inventory digest](repeat.json). The platform verifier also passed on the intermediate district and the local R5 reference. This packaging change did not rerun the GPU bake or regenerate the release archives.

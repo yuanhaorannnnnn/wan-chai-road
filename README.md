@@ -19,6 +19,20 @@ A code-built, 282-metre street in Hong Kong. Shopfronts, wet patches, market sta
 | [Build inputs](https://github.com/yuanhaorannnnnn/wan-chai-road/releases/download/r5/WanChai-Inputs.zip) | Two aerial survey tiles, grid index, transit snapshot and texture sources for the [offline build](BUILD.md) |
 | [SHA256SUMS](https://github.com/yuanhaorannnnnn/wan-chai-road/releases/download/r5/SHA256SUMS) | Release checksums |
 
+### Use the scene as data
+
+Extract the Roadworld archive. No simulator is needed to inspect the files. The package uses a Roadworld-specific layout, with coordinates in metres, a right-handed frame and +Z up. The data describe a synthetic street, not a recorded drive.
+
+| Inside the archive | What it contains |
+|---|---|
+| `D/world/manifest.json`, `district.json`, `city/` | Spatial reference, asset index, GLB meshes, placements and levels of detail |
+| `D/world/calibration.json`, `D/drive.json` | Calibration, trajectory, timed camera poses and signal states |
+| `D/world/contact_mesh.npz`, `coverage.npz` | Road support mesh and valid area |
+| `D/roadside/`, `D/vehicle-fixtures.json`, `study/surfaces_D.json` | Roadside collision boxes, shell geometry, placements and surface mapping |
+| `D/world/visible_surface.npz`, `provenance.json` | Synthetic LiDAR surface samples, source information and limitations |
+
+Use the district index when assembling the scene. Loading every GLB at once would stack alternative detail levels. Other platforms need a reader for the layout. For example, an importer must explicitly add the roadside collisions. The bundled launcher and Python adapter perform that step for Roadworld. The [build pipeline](BUILD.md) is only needed to regenerate assets.
+
 ### Look around in Blender
 
 Open `Visual/WanChai.blend`. All required images are packed. Leave automatic script execution disabled. Use camera view and **F12** for the lighting and materials shown in the stills.

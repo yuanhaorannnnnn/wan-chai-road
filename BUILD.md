@@ -6,7 +6,15 @@ The build does not need an earlier scene, exported world, reference image or lig
 
 Tested on Linux x86-64 with an RTX 4090, OptiX, Blender 4.3.0 as a Python module and Bubblewrap. Use a writable local disk with 25 GiB free and a machine with ample RAM. The scripts use GNU utilities. Install Bash, Git, Bubblewrap, the NVIDIA driver, DejaVu, Liberation including Narrow, Noto CJK including Black and Arphic UKai. Check font filenames against `source/hk5/signs.py` and `ground.py`. The fonts are read locally. Changes in font versions, numerical libraries, GPU kernels and drivers can affect generated geometry or pixel values.
 
-The build expects an installed [Roadworld checkout](https://github.com/yuanhaorannnnnn/road-world-model/tree/7d3680bd0f2691d8c3a9a103c9b934845d6942bb) at `HK_MAIN`. The embedded compiler in this repo includes the Hong Kong-specific changes. The builder obtains the Roadworld Python package from the pinned Git object, independently of checkout edits. The platform supplies these tools.
+The build expects an installed [Roadworld checkout](https://github.com/yuanhaorannnnnn/road-world-model/tree/7d3680bd0f2691d8c3a9a103c9b934845d6942bb) at `HK_MAIN`. The build already depends on that exact Git commit for the Roadworld Python package. It reads the shared city tools and the base Hong Kong plan from the same local Git object. The platform working tree stays untouched. A shallow checkout must contain the pinned commit before starting offline.
+
+### Ownership of the scene compiler
+
+- Roadworld provides the street prop generator, mesh baker, city compiler modules and district verifier. Only the required modules are extracted. The generic GIS reader is not used for this survey.
+- This repository owns the [Hong Kong preparation code](source/compiler/tools/hk_pilot), [R5 model](source/hk5) and [assembly patch](source/wan-chai-assembly.patch). The patch lets the builder select Hong Kong's survey profile and catalogue and populate the scene before exporting the sensor surface. It applies only to the disposable build tree.
+- Viewing the Blender scene needs none of these tools. Running the simulation still requires Roadworld.
+
+### Tool environments
 
 | Location | Tested environment |
 |---|---|

@@ -20,7 +20,7 @@ tools)
  ;;
 base)
  mkdir -p "$S" "$raw" "$D"/{scratch,study,D,outputs,review} "$A"/{scratch,review} env/lib
- cp -r /input/source/compiler/. /work/
+ cp -r /input/source/compiler/tools/hk_pilot /work/tools/
  cp -r /input/source/hk5 "$S"
  cp -r /input/source/runtime/. "$D"
  cp -r /input/assets/textures "$D"/material
